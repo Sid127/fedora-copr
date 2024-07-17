@@ -12,7 +12,7 @@ License:        GPL-3.0
 URL:            https://github.com/nbfc-linux/nbfc-linux
 Source0:        https://github.com/nbfc-linux/nbfc-linux/archive/refs/tags/%{version}.tar.gz
 
-BuildRequires:  clang autoconf
+BuildRequires:  clang autoconf libtool
 Requires:  python3
 
 %description
