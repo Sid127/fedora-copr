@@ -13,9 +13,9 @@ Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz
 Source1:        vesktop.sh
 Source2:        vesktop.desktop
 
-Patch0:         remove-splash.diff
-Patch1:         tray-notifications.diff
+Patch0:         tray-notifications.diff
 
+Requires:	libunity
 BuildRequires:  pnpm
 
 %description

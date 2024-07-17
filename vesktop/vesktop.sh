@@ -10,4 +10,6 @@ if [ -f "/usr/lib64/vesktop/vesktop" ]; then
     VESKTOP_BIN=/usr/lib64/vesktop/vesktop
 fi
 
+export XDG_CURRENT_DESKTOP=KDE5
+
 exec "$VESKTOP_BIN" "$VESKTOP_USER_FLAGS" "$@"
