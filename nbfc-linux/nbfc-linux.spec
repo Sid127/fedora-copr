@@ -38,15 +38,6 @@ cp -r %{buildroot}/bin/* %{buildroot}/usr/bin/
 rm -rf %{buildroot}/usr/local
 rm -rf %{buildroot}/bin
 
-%post
-%systemd_post nbfc_service.service
-
-%preun
-%systemd_preun nbfc_service.service
-
-%postun
-%systemd_postun nbfc_service.service
-
 %files
 %{_bindir}/*
 %{_datadir}/*
