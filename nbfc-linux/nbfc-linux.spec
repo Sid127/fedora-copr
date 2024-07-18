@@ -1,18 +1,18 @@
 # originally taken from https://copr-dist-git.fedorainfracloud.org/cgit/trixieua/nbfc-linux/nbfc-linux.git/tree/
 %define _disable_source_fetch 0
-%global toolchain clang
+%global toolchain gcc
 %global debug_package %{nil}
 
 Name:           nbfc-linux
 Version:        0.2.7
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        NoteBook FanControl
 
 License:        GPL-3.0
 URL:            https://github.com/nbfc-linux/nbfc-linux
 Source0:        https://github.com/nbfc-linux/nbfc-linux/archive/refs/tags/%{version}.tar.gz
 
-BuildRequires:  clang autoconf libtool
+BuildRequires:  gcc autoconf libtool
 Requires:  python3
 
 %description
