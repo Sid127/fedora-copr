@@ -51,7 +51,7 @@ ln -s ${SITE_PACKAGES}/CameraCtrls/images/hu.irl.cameractrls.svg %{buildroot}/us
 %{_bindir}/%{name}d
 %{_bindir}/%{name}gtk4
 %{_datadir}/icons/hicolor/scalable/apps/hu.irl.cameractrls.svg
-%{_licenses}/%{name}/
+%license LICENSE
 
 %changelog
 %autochangelog

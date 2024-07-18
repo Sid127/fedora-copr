@@ -1,0 +1,27 @@
+diff --git a/Makefile b/Makefile
+index a53ddb7..0529dec 100644
+--- a/Makefile
++++ b/Makefile
+@@ -45,16 +45,16 @@ release: version
+ 
+ .PHONY: install
+ install: release
+-	@sudo install -Dm 755 ./${RELEASE_DIR}/src/${BINNAME} /usr/bin/${BINNAME}
+-	@sudo install -Dm 755 ./${DESKFILE} /usr/share/applications/xclicker.desktop
+-	@sudo install -Dm 644 ./assets/icon.png /usr/share/pixmaps/${BINNAME}.png
++	@install -Dm 755 ./${RELEASE_DIR}/src/${BINNAME} /usr/bin/${BINNAME}
++	@install -Dm 755 ./${DESKFILE} /usr/share/applications/xclicker.desktop
++	@install -Dm 644 ./assets/icon.png /usr/share/pixmaps/${BINNAME}.png
+ 	@echo "Installed XClicker"
+ 
+ .PHONY: uninstall
+ uninstall:
+-	@sudo rm /usr/bin/${BINNAME}
+-	@sudo rm /usr/share/applications/xclicker.desktop
+-	@sudo rm /usr/share/pixmaps/${BINNAME}.png
++	@rm /usr/bin/${BINNAME}
++	@rm /usr/share/applications/xclicker.desktop
++	@rm /usr/share/pixmaps/${BINNAME}.png
+ 	@echo "Uninstalled XClicker :("
+ 
+ .PHONY: deb
