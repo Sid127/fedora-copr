@@ -1,13 +1,13 @@
 %global toolchain gcc
 
 Name:           lime3ds
-Version:        2115
+Version:        2116
 Release:        1%{?dist}
 Summary:        A Nintendo 3DS emulator based on Citra
 
 License:        GPLv2
 URL:            https://github.com/Lime3DS/Lime3DS
-Source0:        https://github.com/Lime3DS/Lime3DS/archive/refs/tags/%{version}.tar.gz
+Source0:        https://github.com/Lime3DS/Lime3DS/releases/download/%{version}/lime3ds-unified-source-%{version}.tar.xz
 
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
@@ -36,7 +36,7 @@ Requires:       esound
 A Nintendo 3DS emulator based on Citra
 
 %prep
-%autosetup -n Lime3DS-%{version} -p1
+%autosetup -n lime3ds-unified-source-%{version} -p1
 
 %build
 %cmake
