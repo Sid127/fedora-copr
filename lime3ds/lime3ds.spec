@@ -1,4 +1,4 @@
-%global toolchain gcc
+%global toolchain clang
 
 Name:           lime3ds
 Version:        2116
@@ -10,10 +10,11 @@ URL:            https://github.com/Lime3DS/Lime3DS
 Source0:        https://github.com/Lime3DS/Lime3DS/releases/download/%{version}/lime3ds-unified-source-%{version}.tar.xz
 
 BuildRequires:  cmake
-BuildRequires:  gcc-c++
+BuildRequires:  clang
 BuildRequires:  SDL2-devel
 BuildRequires:  openssl-devel
 BuildRequires:  qt6-qtbase-devel
+BuildRequires:  qt6-qtbase-private-devel
 BuildRequires:  qt6-qtmultimedia-devel
 BuildRequires:  portaudio-devel
 BuildRequires:  libX11-devel
@@ -21,6 +22,7 @@ BuildRequires:  libXext-devel
 BuildRequires:  jack-audio-connection-kit-devel
 BuildRequires:  pipewire-devel
 BuildRequires:  esound-devel
+BuildRequires:  ninja-build
 
 Requires:       SDL2
 Requires:       qt6-qtbase
@@ -33,27 +35,28 @@ Requires:       pipewire
 Requires:       esound
 
 %description
-A Nintendo 3DS emulator based on Citra
+Lime3DS is an experimental open-source Nintendo 3DS emulator/debugger.
 
 %prep
-%autosetup -n lime3ds-unified-source-%{version} -p1
+%setup -q -n %{name}-unified-source-%{version}
 
 %build
-%cmake
+%cmake -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release \
 %cmake_build
 
 %install
-%make_install INSTALL_ROOT=%{buildroot}
+%cmake_install --prefix %{buildroot}
 
 %files
-%{_bindir}/lime3ds
-%{_bindir}/lime3ds-qt
+%exclude %{buildroot}/include/enet
+%{buildroot}/lib64/libenet.so
+%{_bindir}/lime3ds-cli
+%{_bindir}/lime3ds-gui
 %{_bindir}/lime3ds-room
-%{_datadir}/icons/hicolor/scalable/apps/lime3ds.svg
-%{_datadir}/application/lime3ds-qt.desktop
-%{_datadir}/man/man6/lime3ds-qt.6.gz
-%{_datadir}/man/man6/lime3ds.gz
-%{_datadir}/mime/packages/lime3ds.xml
+%{_datadir}/icons/hicolor/scalable/apps/lime.svg
+%{_datadir}/applications/lime3ds-gui.desktop
+%{_datadir}/mime/packages/lime.xml
 %license license.txt
 
 %changelog
