@@ -2,7 +2,7 @@
 
 Name:           lime3ds
 Version:        2116
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        A Nintendo 3DS emulator based on Citra
 
 License:        GPLv2
@@ -12,16 +12,15 @@ Source0:        https://github.com/Lime3DS/Lime3DS/releases/download/%{version}/
 BuildRequires:  cmake
 BuildRequires:  clang
 BuildRequires:  SDL2-devel
-BuildRequires:  openssl-devel
 BuildRequires:  qt6-qtbase-devel
 BuildRequires:  qt6-qtbase-private-devel
 BuildRequires:  qt6-qtmultimedia-devel
 BuildRequires:  portaudio-devel
+BuildRequires:  xorg-x11-server-devel
 BuildRequires:  libX11-devel
 BuildRequires:  libXext-devel
 BuildRequires:  jack-audio-connection-kit-devel
 BuildRequires:  pipewire-devel
-BuildRequires:  esound-devel
 BuildRequires:  ninja-build
 
 Requires:       SDL2
@@ -32,7 +31,6 @@ Requires:       libX11
 Requires:       libXext
 Requires:       jack-audio-connection-kit
 Requires:       pipewire
-Requires:       esound
 
 %description
 Lime3DS is an experimental open-source Nintendo 3DS emulator/debugger.

@@ -33,6 +33,7 @@ An unique, open source launcher that allows you to play your favorite mods, and 
 
 %prep
 %setup -q -n code-%{version}
+mkdir -p %{_srcdir}/theseus_gui/dist
 
 %build
 export CARGO_TARGET_DIR=target
@@ -57,7 +58,7 @@ install -Dm644 %{SOURCE1} %{buildroot}/usr/share/applications/modrinth-app.deskt
 
 %files
 %{_bindir}/modrinth-app
-/opt/modrinth-app/modrinth-app
+%{buildroot}/opt/modrinth-app/modrinth-app
 %{_datadir}/icons/hicolor/128x128/apps/modrinth-app.png
 %{_datadir}/icons/hicolor/256x256@2/apps/modrinth-app.png
 %{_datadir}/applications/modrinth-app.desktop
