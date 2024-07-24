@@ -33,7 +33,7 @@ An unique, open source launcher that allows you to play your favorite mods, and 
 
 %prep
 %setup -q -n code-%{version}
-mkdir -p %{_srcdir}/theseus_gui/dist
+mkdir -p %{_builddir}/code-%{version}/theseus_gui/dist
 
 %build
 export CARGO_TARGET_DIR=target
@@ -50,15 +50,15 @@ cargo test --frozen --all-features
 
 %install
 install -Dm755 %{SOURCE2} %{buildroot}/usr/bin/modrinth-app
-install -Dm755 code-%{version}/target/release/theseus_gui %{buildroot}/opt/modrinth-app/modrinth-app
+install -Dm755 %{_builddir}/code-%{version}/target/release/theseus_gui %{buildroot}/opt/modrinth-app/modrinth-app
 
-install -Dm644 code-%{version}/theseus_gui/src-tauri/icons/128x128.png %{buildroot}/usr/share/icons/hicolor/128x128/apps/modrinth-app.png
-install -Dm644 code-%{version}/theseus_gui/src-tauri/icons/icon.png %{buildroot}/usr/share/icons/hicolor/256x256@2/apps/modrinth-app.png
+install -Dm644 %{_builddir}/code-%{version}/theseus_gui/src-tauri/icons/128x128.png %{buildroot}/usr/share/icons/hicolor/128x128/apps/modrinth-app.png
+install -Dm644 %{_builddir}/code-%{version}/theseus_gui/src-tauri/icons/icon.png %{buildroot}/usr/share/icons/hicolor/256x256@2/apps/modrinth-app.png
 install -Dm644 %{SOURCE1} %{buildroot}/usr/share/applications/modrinth-app.desktop
 
 %files
 %{_bindir}/modrinth-app
-%{buildroot}/opt/modrinth-app/modrinth-app
+/opt/modrinth-app/modrinth-app
 %{_datadir}/icons/hicolor/128x128/apps/modrinth-app.png
 %{_datadir}/icons/hicolor/256x256@2/apps/modrinth-app.png
 %{_datadir}/applications/modrinth-app.desktop
