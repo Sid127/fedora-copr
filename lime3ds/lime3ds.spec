@@ -2,7 +2,7 @@
 
 Name:           lime3ds
 Version:        2116
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        A Nintendo 3DS emulator based on Citra
 
 License:        GPLv2
@@ -41,6 +41,7 @@ Lime3DS is an experimental open-source Nintendo 3DS emulator/debugger.
 %build
 %cmake -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \
+    -DBUILD_SHARED_LIBS:BOOL=OFF
 %cmake_build
 
 %install
@@ -48,7 +49,7 @@ Lime3DS is an experimental open-source Nintendo 3DS emulator/debugger.
 
 %files
 %exclude %{buildroot}/include/enet
-%{buildroot}/lib64/libenet.so
+%{buildroot}/lib64/libenet.a
 %{_bindir}/lime3ds-cli
 %{_bindir}/lime3ds-gui
 %{_bindir}/lime3ds-room
