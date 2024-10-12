@@ -1,8 +1,8 @@
 %global toolchain clang
 
 Name:           lime3ds
-Version:        2116
-Release:        4%{?dist}
+Version:        2118.2
+Release:        1%{?dist}
 Summary:        A Nintendo 3DS emulator based on Citra
 
 License:        GPLv2

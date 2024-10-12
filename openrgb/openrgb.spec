@@ -1,8 +1,8 @@
 %global _name OpenRGB
 
 Name:           openrgb
-Version:        0.9.d8de9125
-Release:        0%{?dist}
+Version:        0.9.d5ef41bb
+Release:        1%{?dist}
 Summary:        Open source RGB lighting control that doesn't depend on manufacturer software
 
 License:        GPLv2
